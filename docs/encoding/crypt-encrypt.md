@@ -8,9 +8,9 @@ summary: Encrypts data with AES.
 crypt.encrypt(data: string, key: string, iv: string?, mode: string?) -> (string, string)
 ```
 
-Encrypts data and returns the result and the iv, both as base64. The key has to be base64 too. A 32 byte key means AES-256.
+Encrypts data and returns the result and the iv, both as base64. The key has to be base64 too, and a 32 byte key means AES-256.
 
-An iv makes the same text encrypt differently each time. Leave it out and a random one is used, so keep the one that's returned.
+The iv makes the same text encrypt differently each time. If you leave it out a random one is used, so save the one it returns (you need it to decrypt).
 
 ## Parameters
 
@@ -37,5 +37,5 @@ print(Encrypted, Iv)
 
 ## Should
 
-- Error on a key that isn't valid, instead of returning nothing.
+- Error on a key that isn't valid.
 - Error when given `nil`.

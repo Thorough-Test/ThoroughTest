@@ -8,7 +8,7 @@ summary: Triggers a ProximityPrompt instantly from anywhere.
 fireproximityprompt(prompt: ProximityPrompt) -> ()
 ```
 
-Triggers a prompt without walking to it, looking at it or holding the key. The prompt's properties are restored afterward.
+Triggers a prompt without walking to it, looking at it or holding the key.
 
 ## Parameters
 
@@ -24,7 +24,7 @@ fireproximityprompt(Prompt)
 
 ### What a game script sees
 
-A game script can listen to `Triggered` and to property changes on its own prompt. It should see the prompt trigger for the local player, with no change to the prompt's `Enabled`, `HoldDuration`, `MaxActivationDistance` or `RequiresLineOfSight` and no movement of its part, even for a frame.
+Setting `HoldDuration` to 0 and raising `MaxActivationDistance` for a frame also works, but a game script can catch that with `GetPropertyChangedSignal`, so the prompt's properties can't change at all.
 
 ## Must
 
@@ -36,5 +36,4 @@ A game script can listen to `Triggered` and to property changes on its own promp
 
 ## Should
 
-- Error on an Instance that isn't a ProximityPrompt, instead of doing nothing.
-- Error when given something that isn't an Instance.
+- Error when given anything that isn't a ProximityPrompt, like the Part it's in.

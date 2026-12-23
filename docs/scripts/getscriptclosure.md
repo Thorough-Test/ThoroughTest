@@ -8,7 +8,7 @@ summary: Builds a function from a script's bytecode.
 getscriptclosure(script: LuaSourceContainer) -> function
 ```
 
-Builds a new Luau function from a script's bytecode. It's a fresh closure of the script's main function, separate from the one that's running, and you can inspect it with the debug library without waiting for the script to do anything.
+Builds a new function from a script's bytecode. It's the script's main function, but a separate copy from the one that's running, so you can look through it with the [debug](../debug/index.md) functions without waiting for the script to do anything.
 
 ## Parameters
 

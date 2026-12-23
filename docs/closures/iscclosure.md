@@ -8,7 +8,7 @@ summary: Checks whether a function is a C closure.
 iscclosure(target: function) -> boolean
 ```
 
-Returns `true` for C functions and `false` for Luau functions. A function wrapped with [newcclosure](newcclosure.md) counts as C. The opposite check is [islclosure](islclosure.md).
+Returns `true` for C functions and `false` for Luau functions. Anything wrapped with [newcclosure](newcclosure.md) counts as C. The opposite check is [islclosure](islclosure.md).
 
 ## Parameters
 

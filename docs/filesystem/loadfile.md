@@ -8,7 +8,7 @@ summary: Compiles a file into a function.
 loadfile(path: string) -> (function?, string?)
 ```
 
-Works like [loadstring](../closures/loadstring.md), reading the code from a file. Bad code returns `nil` and the compile error.
+Same as [loadstring](../closures/loadstring.md), but the code comes from a file. If it has a syntax error, you get `nil` and the compile error.
 
 ## Parameters
 

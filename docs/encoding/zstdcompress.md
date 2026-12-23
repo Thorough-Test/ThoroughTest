@@ -12,7 +12,7 @@ Compresses a string with [zstd](https://facebook.github.io/zstd/). It usually ma
 
 `level` works like it does in `EncodingService:CompressBuffer`. It goes from -7 to 22, and defaults to 1. Higher levels take longer and make smaller output.
 
-Roblox's `EncodingService` can also compress with zstd, but calling `GetService` on it creates the service, and any game can find it with `FindService`. This function has to do the work itself.
+Roblox's `EncodingService` can also compress with zstd, but calling `GetService` on it creates the service, and any game can find it with `FindService`. So this function can't use it, it has to do the compressing itself.
 
 ## Parameters
 

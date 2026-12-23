@@ -8,9 +8,9 @@ summary: Runs your code inside an Actor's own Luau state.
 run_on_actor(actor: Actor, code: string, ...any) -> ()
 ```
 
-Runs code in the Actor's Luau state, with the full executor API. It's the same as if you had executed a script from inside that Actor, so hooks you make there affect that state's functions.
+Runs code in the Actor's Luau state, with the full executor API. It's like executing a script from inside that Actor, so hooks you make there affect that state's functions (not the ones in yours).
 
-Anything after `code` is passed to the code as `...`. Since states can't share functions or tables, stick to simple values.
+Anything after `code` is passed to it as `...`. States can't share functions or tables, so stick to simple values (like strings and numbers).
 
 ## Parameters
 
@@ -24,26 +24,27 @@ Anything after `code` is passed to the code as `...`. Since states can't share f
 local Actor = getactors()[1]
 
 run_on_actor(Actor, [[
-    local name = ...
-    print("in actor", name)
+    local Name = ...
+    print("in actor", Name)
 ]], game.Players.LocalPlayer.Name)
 ```
 
 ### What a game script sees
 
-A game script can watch `DescendantAdded` and the Actor's children. Running code must add nothing it can find, like a script or a BindableEvent parented into the game.
+A game script can watch `DescendantAdded` and the Actor's children, so running code can't add anything there, like a script or a BindableEvent.
 
 ## Must
 
 - Run the code in the Actor's own Luau state.
 - Make `checkcaller` return `true` there.
 - Give the code access to the executor API, including `getgc`, `getgenv`, `getrawmetatable`, `getrenv`, `hookfunction`, `hookmetamethod`, `loadstring`, `newcclosure` and `restorefunction`.
-- Make hooking and restoring work inside the Actor.
+- Make `getrenv` return that state's game environment, with the `_G` the Actor's own scripts use.
+- Make hooking and restoring the Actor's functions work, and hooking `game`'s metamethods.
+- Let the code yield, like with `task.wait`.
 - Keep working after earlier code errored or failed to compile.
 - Add no instances that fire a game script's `DescendantAdded`.
 
 ## Should
 
 - Pass extra arguments to the code.
-- Error on an Instance that isn't an Actor, instead of doing nothing.
-- Error when given something that isn't an Instance.
+- Error when given anything that isn't an Actor.

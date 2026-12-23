@@ -8,7 +8,7 @@ summary: Destroys every drawing.
 cleardrawcache() -> ()
 ```
 
-Removes every drawing at once. Use it to clean up after a script without keeping track of everything it made.
+Removes every drawing at once, so you can clean up without keeping track of everything you made (this includes drawings from your other scripts).
 
 ## Example
 

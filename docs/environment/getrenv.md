@@ -8,7 +8,7 @@ summary: Gets the game's global table.
 getrenv() -> { [any]: any }
 ```
 
-Returns the globals that game scripts use. Its `_G` and `shared` are the same ones game scripts use, which makes this the way to read what they've stored there.
+Returns the globals that game scripts use. That includes their `_G` and `shared`, so you can read (and change) what they've stored there.
 
 ## Example
 
@@ -22,7 +22,7 @@ end
 
 ### What a game script sees
 
-Everything here is shared with game scripts. A global you write is readable by any game script right away, which is how you hand one a value, and why executor functions must never end up in this table.
+All of it. A global you write here can be read by any game script right away, so only put something in it if you want the game to have it. That's also why executor functions can't be in this table.
 
 ## Must
 

@@ -8,7 +8,7 @@ summary: Checks whether a function came from the executor instead of the game.
 isexecutorclosure(target: function) -> boolean
 ```
 
-Returns `true` for functions made by the executor or by your scripts, and `false` for functions from Roblox or the game. It's the quick way to tell your functions apart from everything else, such as when you're scanning [getgc](../environment/getgc.md).
+Returns `true` for functions made by the executor or by your scripts, and `false` for functions from Roblox or the game. It's handy when you're going through [getgc](../environment/getgc.md) and want to skip your own functions.
 
 ## Parameters
 
@@ -28,7 +28,7 @@ print(isexecutorclosure(game.IsA)) -- false
 
 ### Game script functions
 
-A function defined inside a game script is the game's, even when you reach it from the executor. It has to stay `false` after you've hooked and restored it.
+A function from a game script is still the game's when you reach it from the executor, so this returns `false` for it (also after you've hooked and restored it).
 
 ```luau
 local Animate = game:GetService("Players").LocalPlayer.Character.Animate

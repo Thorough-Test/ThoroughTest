@@ -10,6 +10,8 @@ setscriptable(object: Object, property: string, state: boolean) -> boolean
 
 Turns scripting on or off for a property, so you can read it with `Part.Property` instead of [gethiddenproperty](gethiddenproperty.md). It returns the state the property had before.
 
+> **Note:** Only your scripts should be able to read the property. Game scripts still have to get an error.
+
 ## Parameters
 
 - `object`: The instance, or another Object like an `EditableImage`.
@@ -30,7 +32,7 @@ setscriptable(Part, "MaterialVariantSerialized", false)
 
 ### What a game script sees
 
-`setscriptable` changes what your scripts can read, not what game scripts can. A game script reading the property on the same instance still gets an error, so it can't tell you made it readable.
+This only changes what your scripts can read, so a game script reading the same property on the same instance still gets an error.
 
 ## Must
 
@@ -43,5 +45,4 @@ setscriptable(Part, "MaterialVariantSerialized", false)
 ## Should
 
 - Work on Objects that aren't Instances, like `EditableImage`.
-- Error on a property that doesn't exist or belongs to another class.
 - Error when given something that isn't an Object.

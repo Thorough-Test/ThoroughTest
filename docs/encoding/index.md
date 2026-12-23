@@ -4,6 +4,6 @@ summary: Encode, compress, hash and encrypt data.
 
 # Encoding
 
-Everything here works on Luau strings, and Luau strings can hold any bytes, so binary data is fine. None of these functions should drop a null byte or change your data.
+Everything here works on Luau strings, which can hold any bytes, so binary data is fine too (null bytes included).
 
-TT checks these against published test vectors and a real decoder, because a function that only understands its own output is no use when you need to talk to anything else.
+The output has to follow the real formats, so what you compress in one executor can be read in another, or by a tool outside Roblox.

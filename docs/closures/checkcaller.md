@@ -10,7 +10,7 @@ checkcaller() -> boolean
 
 Returns `true` when the current thread belongs to the executor, and `false` when it belongs to the game.
 
-You'll mostly use this inside hooks. Your hook runs for everyone, so this is how you leave your own calls alone while changing what game scripts receive.
+Mostly used inside hooks, so you can change what game scripts get without breaking your own calls.
 
 ## Example
 

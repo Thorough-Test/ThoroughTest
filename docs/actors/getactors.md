@@ -8,7 +8,7 @@ summary: Lists the Actors running in the game.
 getactors() -> { Actor }
 ```
 
-Returns every running Actor, wherever it is in the game. This is usually your first step before calling [run_on_actor](run_on_actor.md).
+Returns every running Actor, wherever it is in the game. Pass one to [run_on_actor](run_on_actor.md) to run code in it.
 
 ## Example
 

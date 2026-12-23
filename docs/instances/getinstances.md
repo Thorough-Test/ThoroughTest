@@ -8,7 +8,7 @@ summary: Lists every instance, even ones parented to nil.
 getinstances() -> { Instance }
 ```
 
-Returns all the instances Luau has a reference to, whether or not they're in the game. Only want the ones outside of it? Use [getnilinstances](getnilinstances.md).
+Returns every instance Luau has a reference to, whether it's in the game or not. If you only want the ones outside of it, use [getnilinstances](getnilinstances.md).
 
 ## Example
 

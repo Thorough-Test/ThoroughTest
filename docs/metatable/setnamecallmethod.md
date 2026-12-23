@@ -8,7 +8,7 @@ summary: Sets the method name for the next __namecall.
 setnamecallmethod(method: string) -> ()
 ```
 
-Changes the method name of the current `__namecall`. Any method you call from inside a hook replaces the current name, so this is how you put it back afterward.
+Changes the method name of the current `__namecall`. If you call another method inside a hook, the name changes to that one, so use this to set it back before you call the original.
 
 ## Parameters
 

@@ -10,7 +10,7 @@ islclosure(target: function) -> boolean
 
 Returns `true` for functions written in Luau and `false` for C functions. It's the opposite of [iscclosure](iscclosure.md).
 
-This is a useful check before calling something like `debug.getconstants`, which only works on Luau functions.
+Check it before calling something like `debug.getconstants`, which only works on Luau functions.
 
 ## Parameters
 

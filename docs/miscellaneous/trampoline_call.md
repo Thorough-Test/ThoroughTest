@@ -13,11 +13,11 @@ trampoline_call(
 ) -> (boolean, ...any)
 ```
 
-Runs a function so it looks like something else called it. Anything inspecting the stack from inside, like `debug.info` or an anti-cheat's own checks, finds the frames you provide.
+Runs a function so it looks like something else called it. If the function checks its call stack (with `debug.info`, for example), it finds the frames you gave it.
 
-It works like `pcall`. It returns `true` and the results, or `false` and the error.
+It returns the same way as `pcall`: `true` and the results, or `false` and the error.
 
-The fake frames are never called. They only exist to be looked at. Frame 1 is the closest caller.
+Frame 1 is the closest caller. The functions in the fake frames are only there to be seen, they're never called.
 
 | Option | What it does |
 | --- | --- |

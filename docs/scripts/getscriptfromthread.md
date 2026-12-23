@@ -8,7 +8,7 @@ summary: Gets the script a thread belongs to.
 getscriptfromthread(thread: thread) -> LuaSourceContainer?
 ```
 
-Returns the script that owns a thread. It pairs well with [getreg](../environment/getreg.md), which lets you go through the running threads.
+Returns the script that owns a thread. Use it with [getreg](../environment/getreg.md) to find out which scripts the running threads belong to.
 
 ## Parameters
 

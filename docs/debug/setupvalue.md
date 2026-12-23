@@ -43,4 +43,4 @@ print(Coins) -- 501
 
 ## Should
 
-- Error in those cases, instead of doing nothing.
+- Error in those cases.

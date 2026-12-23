@@ -8,9 +8,9 @@ summary: Turns a script back into readable Luau.
 decompile(script: LuaSourceContainer) -> string
 ```
 
-Turns a script's bytecode back into source code. Comments and local names are gone from bytecode, so the output won't match the original, but it should do the same thing.
+Turns a script's bytecode back into source code. It won't look exactly like the original, since comments and local names aren't in the bytecode, but it should do the same thing.
 
-TT decompiles a real module, runs the output and checks that it behaves like the original. Output that doesn't run the same way fails.
+The output has to run and behave like the original. Code that only looks right isn't enough.
 
 ## Parameters
 

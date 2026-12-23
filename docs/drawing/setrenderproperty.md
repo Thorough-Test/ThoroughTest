@@ -8,7 +8,7 @@ summary: Sets a property on a drawing.
 setrenderproperty(drawing: Drawing, property: string, value: any) -> ()
 ```
 
-Does the same thing as `drawing[property] = value`. It pairs with [getrenderproperty](getrenderproperty.md).
+Same as `drawing[property] = value`. Use [getrenderproperty](getrenderproperty.md) to read one.
 
 ## Parameters
 
@@ -34,4 +34,4 @@ end
 
 ## Should
 
-- Error on a property that doesn't exist or a table that isn't a drawing, instead of doing nothing.
+- Error on a property that doesn't exist or a table that isn't a drawing.

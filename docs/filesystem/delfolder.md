@@ -34,5 +34,5 @@ print(isfolder("cache")) -- false
 
 ## Should
 
-- Error when given a file, instead of doing nothing.
-- Error on a path outside the workspace, instead of doing nothing.
+- Error when given a file.
+- Error on a path outside the workspace.

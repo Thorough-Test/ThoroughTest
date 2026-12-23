@@ -8,11 +8,11 @@ summary: Compiles a string of Luau and returns a function to run it.
 loadstring(source: string, chunkName: string?) -> (function?, string?)
 ```
 
-Compiles Luau source into a function. It doesn't run the code, you call the result to do that. Bad code doesn't error. It returns `nil` and the compile error instead, so you can decide what to do with it.
+Compiles Luau source into a function, and you call that function to run the code. If the code has a syntax error, `loadstring` doesn't error, it returns `nil` and the compile error.
 
-The chunk has the same environment as the code that compiled it, and it runs at the caller's thread identity.
+The chunk has the same environment as the code that compiled it, and runs at the caller's thread identity.
 
-Only source is compiled. Luau doesn't verify bytecode, so crafted bytecode could break out of the sandbox and has to be rejected.
+Compiled bytecode has to be rejected. Luau doesn't verify it, so someone could write bytecode that breaks out of the sandbox.
 
 ## Parameters
 
@@ -32,7 +32,7 @@ print(Problem) -- MyChunk:1: Expected identifier when parsing expression, got <e
 
 ### What a game script sees
 
-Roblox doesn't let game scripts compile code on the client, so `loadstring` errors for them. Your `loadstring` is for your scripts only. If the game's copy starts working, any game script can find out by trying it.
+Roblox doesn't let game scripts compile code on the client, so `loadstring` errors for them, and it has to stay that way. If it starts working, a game script can find out just by calling it.
 
 ## Must
 

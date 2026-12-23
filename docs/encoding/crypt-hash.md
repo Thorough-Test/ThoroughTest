@@ -8,7 +8,7 @@ summary: Hashes data with MD5, SHA1, SHA2 or SHA3.
 crypt.hash(data: string, algorithm: string) -> string
 ```
 
-Returns the hash of `data` as lowercase or uppercase hex. Supported algorithms are `md5`, `sha1`, `sha256`, `sha384`, `sha512` and `sha3-256`.
+Returns the hash of `data` as hex, which can be lowercase or uppercase. Supported algorithms are `md5`, `sha1`, `sha256`, `sha384`, `sha512` and `sha3-256`.
 
 ## Parameters
 
@@ -30,5 +30,5 @@ print(crypt.hash("abc", "sha256"))
 
 ## Should
 
-- Error on an algorithm that doesn't exist, instead of returning nothing.
+- Error on an algorithm that doesn't exist.
 - Error when the data is `nil`.

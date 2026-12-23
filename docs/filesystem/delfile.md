@@ -30,4 +30,4 @@ print(isfile("temp.txt")) -- false
 
 ## Should
 
-- Error when given a folder, instead of doing nothing.
+- Error when given a folder.

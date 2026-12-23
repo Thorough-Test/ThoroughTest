@@ -8,7 +8,7 @@ summary: Turns data into base64 text.
 base64encode(data: string) -> string
 ```
 
-Encodes a string as base64, which is a safe way to send binary data through something that only handles text. `base64_encode` is also accepted.
+Encodes a string as base64, so you can send binary data through something that only takes text (like JSON). `base64_encode` works too.
 
 ## Parameters
 

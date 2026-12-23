@@ -8,7 +8,7 @@ summary: Gets a metatable, ignoring the __metatable lock.
 getrawmetatable(object: any) -> table?
 ```
 
-`getmetatable` stops at the `__metatable` field. This one doesn't, so it returns the real table.
+`getmetatable` returns the `__metatable` field if there is one. This ignores it and returns the real metatable.
 
 ## Parameters
 

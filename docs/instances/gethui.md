@@ -8,7 +8,7 @@ summary: Gets a container for UI that game scripts can't find.
 gethui() -> Instance
 ```
 
-Returns a place to put your UI where game scripts can't reach it. If an anti-cheat can find your ScreenGui, it isn't hidden. `PlayerGui` never counts, and plain `CoreGui` doesn't either, since a game script can still find what's inside it.
+Returns a container for your UI that game scripts can't find. `PlayerGui` doesn't count, and neither does plain `CoreGui`, since a game script can still find what's in there.
 
 ## Example
 
@@ -19,7 +19,7 @@ Screen.Parent = gethui()
 
 ### What a game script sees
 
-Game scripts can't read `CoreGui` directly, but `ContentProvider:PreloadAsync({ game })` walks everything under `game`, including `CoreGui`, and reports each image it finds. That's enough to spot UI in plain `CoreGui`. Put this LocalScript in a place you own:
+Game scripts can't read `CoreGui` directly, but `ContentProvider:PreloadAsync({ game })` goes through everything under `game` (`CoreGui` too) and reports each image it finds. That's enough to find UI in plain `CoreGui`. To try it, put this LocalScript in a place you own:
 
 ```luau
 local ContentProvider = game:GetService("ContentProvider")
@@ -41,7 +41,7 @@ Image.Parent = Screen
 Screen.Parent = gethui()
 ```
 
-Nothing should print. If you hook `PreloadAsync` to get there, the hook has to be invisible too, for both `ContentProvider:PreloadAsync()` and `ContentProvider.PreloadAsync()`.
+Nothing should print. If you hook `PreloadAsync` to do that, a game script shouldn't be able to find the hook either, whether it calls `ContentProvider:PreloadAsync()` or `ContentProvider.PreloadAsync()`.
 
 ## Must
 

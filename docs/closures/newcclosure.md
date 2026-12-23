@@ -8,9 +8,9 @@ summary: Wraps a Luau function so it acts like a C function.
 newcclosure(target: function, debugName: string?) -> function
 ```
 
-Wraps a Luau function in a C closure. The wrapper looks like a C function to game scripts: `[C]` in `debug.info`, 0 parameters, and nothing of the wrapped function in their stack.
+Wraps a Luau function in a C closure. Game scripts shouldn't be able to tell it from a real C function (even while it yields or is canceled), so it has to show `[C]` and 0 parameters in `debug.info`, and your Luau function can't show up in their stack.
 
-The goal is that a game script can't tell it from a real C function. Executor debug functions may still show the wrapped function as the wrapper's upvalue. Game scripts can't read upvalues, so that is allowed. That covers the tricky parts too, like yielding and being canceled.
+Executor debug functions can still show the wrapped function as the wrapper's upvalue. That's fine, since game scripts can't read upvalues.
 
 ## Parameters
 
@@ -33,15 +33,13 @@ print(Wrapped()) -- ok
 
 ### What a game script sees
 
-A game script can run `debug.info` on any function it's handed. For the wrapper it has to get what a real C function gives: source `[C]`, line `-1`, 0 parameters and a vararg. When the wrapper calls something that errors, the game's error handler can also walk the call stack, and it must find no frame from your Luau function.
-
-A `pcall` inside your function should still catch its own errors. If one gets past it, the error reaches the game script that called the wrapper.
+A game script can run `debug.info` on the wrapper, and it has to get the same as for a real C function: source `[C]`, line `-1`, 0 parameters and a vararg. If the wrapper calls something that errors, the game's error handler can also go through the call stack, and your Luau function can't be in it. Same for game code your function calls, like the `__tostring` of a value a game script passed in.
 
 ## Must
 
 - Return a new function that counts as a C closure and shows `[C]` in `debug.info`, for game scripts too.
 - Show 0 parameters and a vararg in a game script's `debug.info`, like a real C function.
-- Keep the wrapped Luau function out of a game script's stack.
+- Keep the wrapped Luau function out of a game script's stack, including the stack of game code it calls, like a `__tostring` metamethod.
 - Keep every argument and return value, nils included.
 - Run on the caller's thread.
 - Let the function yield, and pass values through `coroutine.yield`.

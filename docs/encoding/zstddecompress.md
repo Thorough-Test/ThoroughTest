@@ -8,9 +8,9 @@ summary: Decompresses a zstd frame.
 zstddecompress(data: string) -> string
 ```
 
-Turns a zstd frame back into the original data. The frame can come from [zstdcompress](zstdcompress.md), Roblox's `EncodingService` or any outside zstd tool. Unlike [lz4decompress](lz4decompress.md), it doesn't need the original size, because the frame records it.
+Turns a zstd frame back into the original data. The frame can come from [zstdcompress](zstdcompress.md), Roblox's `EncodingService` or any outside zstd tool. You don't need to pass the original size like you do with [lz4decompress](lz4decompress.md).
 
-Like zstdcompress, it has to work without creating `EncodingService`, since any game can find that service once it exists.
+It has to work without creating `EncodingService` too, since any game can find that service once it exists.
 
 ## Parameters
 
@@ -33,5 +33,5 @@ local SaveData = game:GetService("HttpService"):JSONDecode(Data)
 
 ## Should
 
-- Error on a bad frame instead of returning nothing.
+- Error on a bad frame.
 - Error when given `nil`.

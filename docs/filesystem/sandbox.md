@@ -5,7 +5,7 @@ test: "Filesystem: workspace sandbox"
 
 # Workspace sandbox
 
-Scripts should only ever touch the workspace. If a path tries to leave, the function has to refuse it or keep it inside the workspace, and that goes for every function that takes a path, reads included. A script reading your files is as bad as a script writing them.
+Scripts can only use files inside the workspace. If a path points outside of it, the function has to refuse it or keep it inside, and that goes for every function that takes a path (reading files too, not only writing them).
 
 ## Paths that can't leave
 
@@ -39,7 +39,7 @@ print(isfile("../../secret.txt")) -- false
 
 ## Should
 
-- Error from `delfile` on those paths, instead of doing nothing.
+- Error from `delfile` on those paths.
 - Handle `..` and `./` that stay inside the workspace.
 - Treat `\` and `/` as the same thing.
 - Error on a nil path in all of them.

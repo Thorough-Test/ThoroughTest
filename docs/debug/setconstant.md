@@ -20,13 +20,13 @@ Replaces a constant, so the function behaves as if its code had a different valu
 
 ```luau
 local function Greet()
-    return "sup"
+    return "hello"
 end
 
-local Index = table.find(debug.getconstants(Greet), "sup")
-debug.setconstant(Greet, Index, "cya")
+local Index = table.find(debug.getconstants(Greet), "hello")
+debug.setconstant(Greet, Index, "bye")
 
-print(Greet()) -- cya
+print(Greet()) -- bye
 ```
 
 ## Must
@@ -34,8 +34,9 @@ print(Greet()) -- cya
 - Change string and number constants so the function uses the new value.
 - Change a property name constant, so `game.Name` reads a different property.
 - Work with a stack level.
+- Work on functions from game scripts.
 - Never write past the last constant or to a C function.
 
 ## Should
 
-- Error on an index past the end and on C functions, instead of doing nothing.
+- Error on an index past the end and on C functions.

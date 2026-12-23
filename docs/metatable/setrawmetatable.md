@@ -28,7 +28,7 @@ setrawmetatable(Object, {
     end,
 })
 
-print(Object.Coins) -- no value for coins
+print(Object.Coins) -- no value for Coins
 ```
 
 ## Must

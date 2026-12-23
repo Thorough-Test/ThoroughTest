@@ -8,7 +8,7 @@ summary: Gets the method name of the current __namecall.
 getnamecallmethod() -> string?
 ```
 
-Inside a `__namecall` hook, every method call looks the same. This tells you which method it was. Outside of a `__namecall`, it returns `nil`.
+A `__namecall` hook runs for every method call, and this tells you which method it was (like `"Kick"`). Outside of a `__namecall`, it returns `nil`.
 
 ## Example
 

@@ -1,5 +1,5 @@
 ---
-summary: Makes a separate copy of a function that hooks can't reach.
+summary: Makes a copy of a function that hooks on the original don't affect.
 ---
 
 # clonefunction
@@ -8,7 +8,7 @@ summary: Makes a separate copy of a function that hooks can't reach.
 clonefunction(target: function) -> function
 ```
 
-Returns a new function that runs the same code and shares the same upvalues. Hooking the original doesn't touch the copy, which makes this the safe way to keep a working version of something you or another script might hook.
+Returns a new function that runs the same code and shares the same upvalues. Hooking the original doesn't affect the copy, so clone a function first if you still need a working one after you (or another script) hook it.
 
 ## Parameters
 
@@ -33,7 +33,7 @@ print(SafeGetName()) -- real
 
 ### What a game script sees
 
-A clone of a C function has to pass for the original. A game script running `debug.info` on either one gets the same answer, and calling either one with a bad argument raises the same error.
+A clone of a C function has to look the same as the original. `debug.info` returns the same thing for both, and calling them with a bad argument raises the same error.
 
 ## Must
 

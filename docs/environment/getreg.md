@@ -8,7 +8,7 @@ summary: Gets the Luau registry.
 getreg() -> { [any]: any }
 ```
 
-Returns the Luau registry, a hidden table where the engine keeps references to threads, functions and more. Going through it is one way to find threads that scripts are running.
+Returns the Luau registry, a hidden table where the engine keeps references to threads, functions and more. You can go through it to find threads that scripts are running.
 
 ## Example
 

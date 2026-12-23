@@ -8,9 +8,9 @@ summary: Reads a property that scripts normally can't.
 gethiddenproperty(object: Object, property: string) -> (any, boolean)
 ```
 
-Returns a property's value, and whether the property is hidden. It works on normal properties too, in which case the second value is `false`.
+Returns a property's value, and whether the property is hidden. Normal properties work too, they just return `false` as the second value.
 
-Reading a property this way doesn't make it scriptable, and it reads `BinaryString` properties as strings.
+Reading a property this way doesn't make it scriptable. `BinaryString` properties are returned as strings.
 
 ## Parameters
 

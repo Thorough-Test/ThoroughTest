@@ -21,7 +21,7 @@ Creates a drawing of the given type. Every type has the shared properties, plus 
 | `Quad` | `PointA`, `PointB`, `PointC`, `PointD`, `Thickness`, `Filled` |
 | `Triangle` | `PointA`, `PointB`, `PointC`, `Thickness`, `Filled` |
 
-Call `Destroy` to remove a drawing. `__OBJECT_EXISTS` tells you if it's still alive.
+Call `Destroy` to remove a drawing, and check `__OBJECT_EXISTS` to see if it's still there.
 
 ## Parameters
 
@@ -56,7 +56,7 @@ print("ready")
 
 ### What a game script sees
 
-Drawings aren't Instances, so a game script has nothing to find. A drawing built from Frames in hidden UI doesn't count, because `game.DescendantAdded` fires for each Frame and a game script listening to it finds them.
+Nothing, since drawings aren't Instances. Building them out of Frames in hidden UI doesn't count, because `game.DescendantAdded` still fires for every Frame and a game script listening to it finds them.
 
 ## Must
 
@@ -78,5 +78,5 @@ Drawings aren't Instances, so a game script has nothing to find. A drawing built
 - Create and destroy 1000 drawings in under 3 seconds.
 - Return `Font` as the id it was set to.
 - Accept `Centered` and `Outlined` as aliases.
-- Error on a type that doesn't exist, instead of returning nothing.
+- Error on a type that doesn't exist.
 - Error when a property is set to the wrong type.

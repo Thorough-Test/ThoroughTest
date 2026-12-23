@@ -8,7 +8,7 @@ summary: Creates a file, or replaces what's in one.
 writefile(path: string, data: string) -> ()
 ```
 
-Writes data to a file and replaces whatever was there. The data is available to read as soon as this returns.
+Writes data to a file, replacing whatever was in it. You can read it as soon as this returns.
 
 ## Parameters
 

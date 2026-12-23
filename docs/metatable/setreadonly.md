@@ -8,7 +8,7 @@ summary: Locks or unlocks a table.
 setreadonly(target: table, state: boolean) -> ()
 ```
 
-Sets whether a table can be written to. It's most useful on frozen tables and metatables you'd otherwise be locked out of.
+Sets whether a table can be written to. You mostly need it for frozen tables and locked metatables.
 
 > **Note:** Lock game tables back up when you're done. An anti-cheat can check for tables left open.
 

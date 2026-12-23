@@ -8,7 +8,7 @@ summary: Turns base64 text back into data.
 base64decode(data: string) -> string
 ```
 
-The opposite of [base64encode](base64encode.md). `base64_decode` is also accepted.
+The opposite of [base64encode](base64encode.md). `base64_decode` works too.
 
 ## Parameters
 

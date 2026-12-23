@@ -8,7 +8,7 @@ summary: Checks whether your client controls a part's physics.
 isnetworkowner(part: BasePart) -> boolean
 ```
 
-Returns `true` when your client owns the part's physics. Changes you make to a part you own replicate to the server, so this tells you what you can move.
+Returns `true` when your client owns the part's physics. If you own a part, moving it replicates to the server, so this tells you which parts you can move.
 
 ## Parameters
 

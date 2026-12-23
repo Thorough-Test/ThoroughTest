@@ -43,4 +43,4 @@ Greet()
 
 ## Should
 
-- Error in those cases, instead of doing nothing.
+- Error in those cases.

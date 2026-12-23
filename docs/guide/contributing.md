@@ -4,15 +4,15 @@ summary: How to fix a page, what a good one looks like and how the standard chan
 
 # Contributing
 
-Spot a mistake, a confusing sentence or an example that could be better? Please fix it. Most changes take five minutes and need nothing installed. The page you're reading is one Markdown file, and the edit link at the bottom of every page takes you right to it.
+Every page is one Markdown file, and the edit link at the bottom of each page opens it on GitHub. Fixes for mistakes, unclear wording and weak examples are welcome.
 
 ## Two kinds of changes
 
-**Fixing the docs.** Typos, clearer wording, better examples, a parameter that's described wrong. Open a pull request. No need to ask first.
+**Fixing the docs.** Typos, clearer wording, better examples, a parameter that's described wrong. Open a pull request.
 
 **Changing the standard.** Adding or removing a rule, or moving one between Must and Should, changes how every executor is scored. These start as an issue. See [Changing the standard](#changing-the-standard).
 
-Not sure which yours is? If the change would make an executor pass or fail differently, it's the second kind.
+If the change would make an executor pass or fail differently, it's the second kind.
 
 ## Where things live
 
@@ -76,47 +76,42 @@ What a game script could check, and what it has to find.
 - Add **What a game script sees** when a game script could notice the function, like a hook changing an error message. Leave it out otherwise.
 - The `summary` has to make sense on its own, because the hover shows nothing else.
 
-## Writing like a person
+## Writing
 
-Pretend you're explaining this to a friend who writes scripts. They're smart, they're busy, and they've never seen this function.
+Write for someone who writes scripts but hasn't used this function.
 
-- **Start with what it does.** Then say why you'd want it.
-- **Write short sentences.** If one needs a semicolon, it wants to be two.
-- **Use contractions and American spelling.** "Doesn't" and "behavior," not "does not" and "behaviour."
-- **Keep it direct.** "Returns a table" beats "a table is returned to the caller."
-- **Skip the filler.** "Simply," "just," "please note that," "it is worth mentioning" can all go.
-- **Don't sell it.** "Powerful," "seamless" and "robust" don't tell anyone anything.
+- Start with what it does, then why you'd want it. If Roblox has its own version, saying where that one falls short is a good way in.
+- Write it how you'd say it. A row of tiny sentences reads like a list, so join the ones that belong together with "and," "but," "so" or "since."
+- Use parentheses for examples and side notes (like this one). The grammar doesn't have to be perfect, it has to sound right.
+- Use contractions and American spelling: "doesn't" and "behavior," not "does not" and "behaviour."
+- Write "returns a table," not "a table is returned to the caller."
+- Cut filler like "simply" and "please note that," and don't sell it with words like "powerful" or "seamless."
+- Skip setup lines like "the tricky part is" and clever closing lines. Say the thing, then stop.
+- Leave out numbers that go out of date, like how many executors pass something.
+- Write each page for its own function. A sentence that fits every page in a library probably belongs on none of them.
 
-| Instead of | Write |
-| --- | --- |
-| This function can be utilized to retrieve the upvalues of a closure. | Gets a function's upvalues. |
-| Please note that an error will be thrown in the event of an invalid index. | A bad index errors. |
-| Provides seamless hooking capabilities. | Replaces what a function does. |
-| You get back a table of matches. | Returns a table of matches. |
+## Examples
 
-## Examples that earn their spot
+An example should show something someone would do, like logging every remote call, not `hookfunction(a, b)`.
 
-An example should show something someone would do. A list of random calls with no point teaches nothing.
+- It should run as written when pasted into an executor.
+- Put what prints in a comment, like `print(1 + 1) -- 2`.
+- Keep it under 15 lines or so. Longer usually means it's two examples.
+- Use names that say what they hold: `OriginalIndex`, not `Old` or `X`.
+- Use PascalCase for names you make up, like `PlayerCoins`. Real API names and fields stay exactly as they are.
 
-- **Solve a small, real problem.** "Log every remote call" beats `hookfunction(a, b)`.
-- **Make it runnable.** Paste it into an executor and it should work as written.
-- **Show the output.** There are no videos here, so put what prints in a comment, like `print(1 + 1) -- 2`.
-- **Keep it short.** Under 15 lines is great. If it's longer, it's probably two examples.
-- **Use real names.** `OriginalIndex` tells you more than `Old`, and `Old` tells you more than `X`.
-- **Use PascalCase for names you make up.** `PlayerCoins`, not `playerCoins`. Real API names and fields stay exactly as they are.
-
-Before and after beats a wall of comments:
+A before and after shows a change better than comments do:
 
 ```luau
 local function Greet()
-    return "sup"
+    return "hello"
 end
-print(Greet()) -- sup
+print(Greet()) -- hello
 
 hookfunction(Greet, function()
-    return "cya"
+    return "bye"
 end)
-print(Greet()) -- cya
+print(Greet()) -- bye
 ```
 
 ## Changing the standard
@@ -128,10 +123,10 @@ Open an issue and answer these four things:
 3. **Can a game notice it?** If a game script could tell the executor is there, say how.
 4. **Can executors do it?** If it's only possible on one, it probably doesn't belong.
 
-The project owner makes the final call on the standard, since one voice keeps the rules consistent. A good argument with a real example goes a long way, and "that's what another test does" doesn't go anywhere.
+The project owner makes the final call on the standard, since one voice keeps the rules consistent. Back it up with a real example. "Another test does it" isn't a reason on its own.
 
-The test code and anti-tamper checks stay private, so don't worry about those. Describing the rule is enough. If it's accepted, the test is written and the page is updated together.
+The test code and anti-tamper checks stay private. Describing the rule is enough. If it's accepted, the test is written and the page is updated together.
 
 ## Credit
 
-There's no contributors page to keep up. Your name stays on your work in the GitHub history, which already shows who did what.
+There's no contributors page. The GitHub history shows who changed what.

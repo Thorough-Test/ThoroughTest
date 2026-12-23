@@ -8,7 +8,7 @@ summary: Decrypts text made by crypt.encrypt or anything else using AES.
 crypt.decrypt(data: string, key: string, iv: string, mode: string?) -> string
 ```
 
-Decrypts AES data. The data, key and iv are all base64, the same way [crypt.encrypt](crypt-encrypt.md) returns them, and the plain data is returned.
+Decrypts AES data and returns the original. The data, key and iv all have to be base64. If the data and iv came from [crypt.encrypt](crypt-encrypt.md), they already are.
 
 ## Parameters
 
@@ -36,5 +36,5 @@ print(crypt.decrypt(Encrypted, Key, Iv, "CBC")) -- coins=1940
 ## Should
 
 - Default to `CBC` when `mode` is left out.
-- Error on a key that isn't valid, instead of returning nothing.
+- Error on a key that isn't valid.
 - Error when given `nil`.

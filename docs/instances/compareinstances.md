@@ -8,7 +8,7 @@ summary: Checks whether two references point at the same instance.
 compareinstances(first: Instance, second: Instance) -> boolean
 ```
 
-`==` compares references, so it treats a [cloneref](cloneref.md) as a different object. This compares the real instances.
+`==` only compares references, so it's `false` for an instance and a [cloneref](cloneref.md) of it. This compares the real instances.
 
 ## Parameters
 

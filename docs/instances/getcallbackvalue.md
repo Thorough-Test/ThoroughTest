@@ -8,7 +8,7 @@ summary: Reads a callback property, like OnInvoke.
 getcallbackvalue(instance: Instance, property: string) -> function?
 ```
 
-Normally you can set a callback like `OnInvoke`, but you can't read it back. This reads it, including callbacks set by game scripts, and returns `nil` if nothing is set.
+Roblox lets you set a callback like `OnInvoke`, but not read it. This returns the function, including ones game scripts set (or `nil` if there isn't one).
 
 ## Parameters
 
@@ -20,10 +20,10 @@ Normally you can set a callback like `OnInvoke`, but you can't read it back. Thi
 ```luau
 local Bindable = Instance.new("BindableFunction")
 Bindable.OnInvoke = function()
-    return "sup"
+    return "hello"
 end
 
-print(getcallbackvalue(Bindable, "OnInvoke")()) -- sup
+print(getcallbackvalue(Bindable, "OnInvoke")()) -- hello
 ```
 
 ## Must

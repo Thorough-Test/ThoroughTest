@@ -53,5 +53,5 @@ Socket:Send("ping")
 
 ## Should
 
-- Error on an invalid url, instead of returning nothing.
+- Error on an invalid url.
 - Let a second `Close` do nothing.

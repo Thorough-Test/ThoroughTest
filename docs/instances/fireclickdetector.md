@@ -28,7 +28,7 @@ end
 
 ### What a game script sees
 
-A game script can listen to its own detector's events, and to property changes on the detector and its part. It should see one click from the local player and nothing else: no other event firing, and no change to `MaxActivationDistance` or the part's position, even for a frame.
+Only the click. Raising `MaxActivationDistance` or moving the part for a frame would also work from far away, but a game script can catch both by listening for property changes.
 
 ## Must
 
@@ -40,5 +40,4 @@ A game script can listen to its own detector's events, and to property changes o
 
 ## Should
 
-- Error on an Instance that isn't a ClickDetector, instead of doing nothing.
-- Error when given something that isn't an Instance.
+- Error when given anything that isn't a ClickDetector, like the Part it's in.

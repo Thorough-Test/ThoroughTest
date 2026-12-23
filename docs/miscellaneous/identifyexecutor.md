@@ -8,7 +8,7 @@ summary: Gets the executor's name and version.
 identifyexecutor() -> (string, string)
 ```
 
-Returns the executor's name and its version. It's the right way to handle something that behaves differently on one executor. `getexecutorname` returns just the name.
+Returns the executor's name and its version. Scripts use it to work around an executor that behaves differently. `getexecutorname` returns just the name.
 
 ## Example
 

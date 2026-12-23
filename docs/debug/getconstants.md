@@ -10,7 +10,7 @@ debug.getconstants(target: function | number) -> { any }
 
 Returns everything fixed in the function's code: strings, numbers and the names of the globals it uses.
 
-This is a handy way to recognize a game function, since a function's constants rarely change even when its name does. You can scan [getgc](../environment/getgc.md) and look for a string you know is in there.
+It's often used to recognize a game function, since a function's constants rarely change even when its name does. You can scan [getgc](../environment/getgc.md) and look for a string you know is in there.
 
 ## Parameters
 

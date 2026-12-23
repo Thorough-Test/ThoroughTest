@@ -8,7 +8,7 @@ summary: Runs a signal's connections.
 firesignal(signal: RBXScriptSignal, ...any) -> ()
 ```
 
-Runs every connection on a signal with the arguments you pass, on your client only. Nothing goes to the server, and the real event doesn't happen.
+Runs every connection on a signal with the arguments you pass. It only happens on your client, so nothing goes to the server and the real event doesn't happen (firing `Touched` doesn't touch anything).
 
 It doesn't wait for handlers to finish, so a handler that yields won't block the call.
 
@@ -27,7 +27,7 @@ firesignal(Button.MouseButton1Click)
 
 ### What a game script sees
 
-When `firesignal` runs a connection a game script made, the handler is game code and can check where it's running. It has to run at the game's identity, so privileged calls like `game:GetService("CoreGui"):GetChildren()` still error, and its call stack can't hold any of your Luau code. That's how a real fire looks.
+If a game script made the connection, its handler can check how it was called. It has to run at the game's identity, so `game:GetService("CoreGui"):GetChildren()` still errors, and none of your Luau code can be in its call stack. Same as when the signal fires for real.
 
 ## Must
 
@@ -42,4 +42,4 @@ When `firesignal` runs a connection a game script made, the handler is game code
 ## Should
 
 - Start handlers right away when the game's own signals do. In games with deferred signals, waiting is fine.
-- Error when given something that isn't a signal.
+- Error when given an Instance or a table instead of a signal.

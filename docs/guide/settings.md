@@ -56,7 +56,7 @@ getgenv().TTConfig = {
 
 ## output
 
-`"problems"` hides passing tests in the console. Fails, warnings, missing functions and section titles still print. The results page always has the full output.
+`"problems"` hides passing tests in the console. Fails, warnings, missing functions and section titles still print, and TT's console log leaves passing tests out. The results page always has the full output.
 
 ```luau
 getgenv().TTConfig = {
@@ -98,9 +98,9 @@ getgenv().TTConfig = {
 
 Shows which test and check your executor crashed or froze on.
 
-With `crashLog` on, TT writes what it's about to do to `ThoroughTest_last_test.txt` in your workspace: the name of each test before it starts, and each check inside it before it runs. It does the same for the steps outside the tests, from startup to the results. When the run finishes, TT deletes the file. If your client crashes or freezes, the file stays, and the next run with `crashLog` on reads it and tells you where it stopped.
+With `crashLog` on, TT writes where it is to `ThoroughTest_last_test.txt` in your workspace: each test before it starts, and each check in it. It does the same for the steps outside the tests, from startup to the results. When the run finishes, TT deletes the file. If your client crashes or freezes, the file stays, and the next run with `crashLog` on tells you where it stopped. Closing Roblox during a run leaves the file too.
 
-It's off by default because it writes a file before every test and every check.
+It needs `writefile`, `readfile`, `isfile` and `delfile`. It's off by default because it writes a file before every test and every check.
 
 ### Example
 
@@ -113,21 +113,24 @@ getgenv().TTConfig = {
 loadstring(game:HttpGet("https://thoroughtest.lol/script"))()
 ```
 
-When the client crashes, `ThoroughTest_last_test.txt` stays in your workspace with the last test and check TT started:
+When the client crashes, `ThoroughTest_last_test.txt` has the last test and check:
 
 ```
 test
 getsenv
+on
 a script that isn't running
 ```
 
 Rejoin and run it again with `crashLog` on. TT prints where the last run stopped:
 
 ```
-⚠️ ThoroughTest thinks your executor crashed while testing getsenv. It seems to have stopped on this check: a script that isn't running
+⚠️ The last run didn't finish. It stopped while testing getsenv, on this check: a script that isn't running
 ```
 
-That check calls `getsenv` on a `LocalScript` that has never run, so the crash is in that call. To see the rest of your results while you fix it, skip that test:
+That check calls `getsenv` on a `LocalScript` that has never run, so the crash is in that call. When it says `after this check` instead, the check it names had finished, and the crash is in what comes next.
+
+To see the rest of your results while you fix it, skip that test:
 
 ```luau
 getgenv().TTConfig = {
@@ -137,4 +140,4 @@ getgenv().TTConfig = {
 loadstring(game:HttpGet("https://thoroughtest.lol/script"))()
 ```
 
-If the crash happens outside a test, the message names the step instead, like `ThoroughTest thinks your executor crashed during the connection to TT's server.`
+If it stopped outside a test, the message names the step instead, like `It stopped during the connection to TT's server`.

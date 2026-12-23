@@ -8,7 +8,7 @@ summary: Runs a file.
 dofile(path: string) -> ...any
 ```
 
-Compiles and runs a file, and returns what the file returns. It's [loadfile](loadfile.md) in one step, for when you don't need to look at the chunk first.
+Compiles and runs a file, and returns what the file returns. If you want the function without running it, use [loadfile](loadfile.md).
 
 ## Parameters
 
@@ -31,4 +31,4 @@ print(dofile("add.lua")) -- 2
 
 ## Should
 
-- Error on a file that doesn't exist, instead of returning nothing.
+- Error on a file that doesn't exist.

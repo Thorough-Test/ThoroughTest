@@ -17,9 +17,9 @@ Returns a file's contents.
 ## Example
 
 ```luau
-writefile("notes.txt", "jarvis, make me ud")
+writefile("notes.txt", "hello")
 
-print(readfile("notes.txt")) -- jarvis, make me ud
+print(readfile("notes.txt")) -- hello
 ```
 
 ## Must

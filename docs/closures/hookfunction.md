@@ -8,9 +8,11 @@ summary: Replaces what a function does and returns the original.
 hookfunction(target: function, hook: function) -> function
 ```
 
-After this call, everything that calls `target` runs `hook` instead, including code that saved a reference to it earlier. It returns a function that still runs the original code, so your hook can call it.
+Makes everything that calls `target` run `hook` instead, even code that saved a reference to it earlier. It returns a function that still runs the original code, so your hook can call it.
 
-Any mix of function types works. You can hook a C function with a Luau function, and the other way around.
+Any mix of Luau and C functions works (a Luau hook on a C function, or the other way around).
+
+> **Note:** When a game script checks one of its own functions after you hook it, `debug.info` has to show the game's source, line and name, not your hook's.
 
 ## Parameters
 
@@ -46,11 +48,11 @@ print(GetPrice()) -- 172
 
 ### Stacking hooks
 
-Each hook's returned function is the layer below it, so a second hook calls the first, and the first calls the real function.
+You can hook the same function more than once. Each hook's original is whatever was there before it, so the second hook calls the first one, and the first one calls the real function.
 
 ```luau
 local function Greet()
-    return "sup"
+    return "hello"
 end
 
 local FirstOriginal, SecondOriginal
@@ -61,22 +63,22 @@ SecondOriginal = hookfunction(Greet, function()
     return "2 " .. SecondOriginal()
 end)
 
-print(Greet()) -- 2 1 sup
+print(Greet()) -- 2 1 hello
 ```
 
 ### What a game script sees
 
-A game can look for hooks by calling a function with a bad argument and comparing the error, the `debug.info` result and the call stack with what the unhooked function gives. Once the hook is in, all three have to stay the same.
+A game can look for hooks by calling a function with a bad argument, then comparing the error, `debug.info` and the call stack with what the unhooked function gives. All three have to stay the same after you hook it.
 
-The error is the easy one to miss. When a C function errors, Luau starts the message with the script and line that called it:
+When a C function errors, Luau starts the message with the script and line that called it:
 
 ```
 Players.Player1.PlayerScripts.Check:4: invalid argument #1 to 'nfcnormalize' (string expected, got nil)
 ```
 
-A hooked function has to keep that start, pointing at the same game script line. Dropping it, or pointing it at the hook, makes the hook visible.
+A hooked function has to keep that part, with the same script and line. If it's missing (or points at your hook), the game can tell it's hooked.
 
-The executor shows this too, as long as a Luau function makes the call. `pcall(Target, nil)` has no calling line, so it can't show a difference:
+You can check this from the executor too, as long as a Luau function makes the call. `pcall(Target, nil)` has no calling line, so it won't show a difference:
 
 ```luau
 local Target = clonefunction(utf8.nfcnormalize)
@@ -93,7 +95,7 @@ print(pcall(Call))
 restorefunction(Target)
 ```
 
-Both lines have to print the same error, line number included. If your executor's chunks have no line info, test from a game script instead. Put this LocalScript in a place you own:
+Both lines should print the same error, line number included. If your executor's chunks don't have line info, test it from a game script instead. Put this LocalScript in a place you own:
 
 ```luau
 local Inspector = Instance.new("BindableFunction")
@@ -122,11 +124,11 @@ print(Inspector:Invoke(Target))
 restorefunction(Target)
 ```
 
-Both lines have to match. Hooks made with `newcclosure` have to pass this too.
+Both lines have to match, and that includes hooks made with `newcclosure`.
 
-A game can also check its own functions. After you hook one, a new closure of the same function has to keep running the game's code, and `debug.info` on the hooked one should still show the game's source, line and name. It can time its own calls too, so a hook that only calls the original shouldn't make them much slower.
+Games can check their own functions too. After you hook one, a new closure of the same function still has to run the game's code, and `debug.info` on the hooked one has to show the game's source, line and name. They can also time their own calls, so a hook that only calls the original shouldn't make them much slower.
 
-A `pcall` inside your hook should catch errors the same way it does anywhere else. If one gets past it, the error reaches the game script that called the hooked function.
+A `pcall` inside your hook should catch errors like it does anywhere else. If it doesn't, the error goes to the game script that called the hooked function.
 
 ## Must
 
@@ -143,15 +145,19 @@ A `pcall` inside your hook should catch errors the same way it does anywhere els
 - Keep the error messages of the original and the hooked function, for Roblox methods too.
 - Hook functions inside running game scripts.
 - Run the hook when the engine calls the target, like a game script's signal handler firing, with the same arguments.
+- Run a hook on `__namecall` for every method call, including methods that don't exist, like `game:_()`.
 - Look the same to a game script as the unhooked function: the same `debug.info`, the same error including the calling line at its start, raised by the hooked function itself, and no Luau code from the hook in the game script's stack.
 - Add no extra frames to a game script's stack, even C ones.
+- Keep the hook's Luau code out of the stack of game code it calls, like the `__tostring` of an argument a game script passed in.
+- Keep `__index`, `__namecall` and `__newindex` the same to a game script when they're hooked with `hookfunction`, including when they're already hooked with `hookmetamethod`. After an error like `game:_()` or `game._`, the function that raised it has to be the same one, with the same `debug.info`, and give the same error when called with no arguments.
+- Keep `__namecall` the same from the moment it's hooked until it's put back.
 - Keep a hooked Luau function's source, line, name, parameter count and vararg in `debug.info`, so a game script checking its own function doesn't see the hook's.
 - Change what the server receives when `FireServer` is hooked, without the original call also going through.
 
 ## Should
 
 - Return a function of the same closure type as the target.
-- Let a `pcall` inside a hook on a C function catch errors.
+- Let a `pcall` inside a hook on a C function catch errors, also when the hooked function is called as `pcall(f)`.
 - Return an original that doesn't add its own line number to error messages.
 - Keep calls fast. A hook that only calls the original shouldn't make a game script's calls 6 times slower or more.
 - Error when the hook is missing or either argument isn't a function.

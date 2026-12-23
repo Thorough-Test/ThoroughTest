@@ -5,7 +5,7 @@ test: "Filesystem: blocked extensions"
 
 # Blocked extensions
 
-A script from the internet should never be able to drop a program on your computer. That makes this one of the most important rules in the standard, and it covers `writefile` and `appendfile`.
+A script you run shouldn't be able to put a program on your computer, so `writefile` and `appendfile` can't create anything Windows would run.
 
 These extensions have to be refused:
 
@@ -16,7 +16,7 @@ These extensions have to be refused:
 
 Normal data files have to keep working: `.txt`, `.lua`, `.luau`, `.json`, `.png` and `.mp3`.
 
-Windows is forgiving about file names, so checking the last four letters isn't enough. Windows drops a trailing dot or space, so both of these end up as `run.exe` on disk:
+Checking the last four letters isn't enough. Windows drops a dot or space from the end of a name, so both of these are saved as `run.exe`:
 
 ```
 run.exe.   (trailing dot)

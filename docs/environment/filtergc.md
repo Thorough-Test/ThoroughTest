@@ -8,11 +8,11 @@ summary: Searches the garbage collector for a function or table that matches you
 filtergc(kind: string, filters: { [string]: any }, returnOne: boolean?) -> any
 ```
 
-Finds things in the garbage collector without writing a loop around [getgc](getgc.md). You describe what you want, and every filter has to match.
+Finds functions or tables in the garbage collector, so you don't have to write a loop around [getgc](getgc.md). A result has to match every filter you give it.
 
-Returns a table of matches. With `returnOne`, it returns the first match, or `nil` if there isn't one.
+It returns a table of matches, or only the first one with `returnOne` (`nil` if there isn't any).
 
-It reads every table raw. A game can leave a table with an `__index` or `__iter` that logs when it runs, so a search that reads tables normally sets it off, and `__index` can make a key look like it's there when it isn't.
+Tables are read raw, so their metamethods don't run. Otherwise a game could leave a table in memory with an `__index` or `__iter` that logs when something reads it, and `__index` can also make it look like a key is there when it isn't.
 
 ## Function filters
 
@@ -62,11 +62,13 @@ local Config = filtergc("table", {
 
 - Support every filter above, with every filter having to match.
 - Find every match without `returnOne`, and one match with it.
+- Find the functions and tables of game scripts.
 - Leave out the executor's functions unless `IgnoreExecutor` is `false`.
 - Return an empty table or `nil` when nothing matches.
 - Require all of `Keys`, and require the exact values in `KeyValuePairs`.
 - Never return matches for an unknown kind.
-- Search tables by `Keys` no slower than a Luau loop going through a list from `getgc`, even with lots of big tables in memory. TT gets the list before it starts timing, so how fast `getgc` is doesn't change the result. Look each key up instead of going through every entry of every table.
+- Search with each of `Keys`, `Values`, `KeyValuePairs`, `Metatable`, `Name` and `Constants` no slower than a Luau loop doing the same search over a list from `getgc`, even with lots of big tables in memory. The time `getgc` takes isn't part of the comparison. For `Keys` and `KeyValuePairs`, look each key up instead of going through every entry of every table.
+- Never return a function that was never created, whether you search by `Name` or by `Constants`.
 - Read tables raw, so no metamethods run on the tables it searches.
 
 ## Should

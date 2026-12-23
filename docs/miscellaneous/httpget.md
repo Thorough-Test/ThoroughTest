@@ -8,9 +8,9 @@ summary: Downloads a url and returns the body as a string.
 game:HttpGet(url: string, noCache: boolean?) -> string
 ```
 
-Downloads a url and returns the body as a string. Almost every script loads this way, with `loadstring(game:HttpGet(url))()`. It yields until the response arrives, and the game keeps running while it waits.
+Downloads a url and returns the body as a string. It's how scripts are usually loaded, with `loadstring(game:HttpGet(url))()`. It yields until the response arrives, and the game keeps running while it waits.
 
-The executor adds it to `game` for your scripts only. To a game script, `HttpGet` is a member that doesn't exist.
+It's only there for your scripts. A game script that tries `game:HttpGet` gets the same error as for any other member that doesn't exist.
 
 `noCache` works like it does in `HttpService:GetAsync`. Pass `true` to always download a new copy, so a script picks up an update as soon as it's pushed. Without it, the executor may return a cached response.
 
@@ -50,4 +50,4 @@ writefile("Logo.png", game:HttpGet("https://example.com/logo.png"))
 
 ## Should
 
-- Error on an invalid url, instead of returning nothing.
+- Error on an invalid url.

@@ -8,7 +8,7 @@ summary: Removes every hook from a function.
 restorefunction(target: function) -> ()
 ```
 
-Puts a hooked function back the way it was, no matter how many hooks are on it. Nothing else changes. Its upvalues keep their values, other hooked functions stay hooked, and you can hook it again afterward. A restored game script function is still the game's, so [isexecutorclosure](isexecutorclosure.md) returns `false` for it.
+Puts a hooked function back the way it was, no matter how many hooks are on it. Its upvalues keep their values, your other hooks stay, and you can hook it again later. A restored game script function is still the game's, so [isexecutorclosure](isexecutorclosure.md) returns `false` for it.
 
 ## Parameters
 
@@ -18,7 +18,7 @@ Puts a hooked function back the way it was, no matter how many hooks are on it. 
 
 ```luau
 local function Greet()
-    return "sup"
+    return "hello"
 end
 
 hookfunction(Greet, function()
@@ -27,7 +27,7 @@ end)
 print(Greet()) -- hooked
 
 restorefunction(Greet)
-print(Greet()) -- sup
+print(Greet()) -- hello
 ```
 
 ## Must

@@ -8,7 +8,7 @@ summary: Creates a folder.
 makefolder(path: string) -> ()
 ```
 
-Creates a folder, along with any parent folders it needs. Calling it on a folder that already exists is safe.
+Creates a folder, along with any parent folders it needs. If the folder already exists, nothing happens to it.
 
 ## Parameters
 

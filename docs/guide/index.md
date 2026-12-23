@@ -4,27 +4,26 @@ summary: What ThoroughTest is, who it's for and where to start.
 
 # ThoroughTest docs
 
-ThoroughTest, or TT, runs a Roblox executor through a set of real tests and tells you which functions work the way scripts expect. These docs are the standard behind those tests. Every function has a page that explains what it does and exactly what TT holds it to.
+ThoroughTest (TT) tests the functions in a Roblox executor and shows you which ones work the way scripts expect. Every function it tests has a page here, with what it does and what it has to do to pass.
 
 ## Who this is for
 
-**Script developers** can use these pages as a reference. If a function has a page here, the rules on that page are what you should be able to count on. Executors that pass TT behave the same way, so you write less code to work around each one.
+**Script developers** can use these pages as a reference. The rules on a function's page are what you can count on in an executor that passes it, so you don't have to write a workaround for each one.
 
-**Executor developers** can treat every page as a spec. Nothing is hidden behind a test you can't read about. If TT fails your function, the page says what it wanted and the fail message tells you which rule you broke.
+**Executor developers** can use them as a spec. If TT fails your function, the message says what went wrong and the page has everything the function should do.
 
 ## What makes TT different
 
-- **Rules are public.** Every function page lists what must work and what's only preferred.
-- **Tests check behavior.** Checking that a name exists proves nothing, so TT calls functions on real game scripts, real remotes and real Actors.
-- **A game server is involved.** TT runs in its own place. When a test says a hook changed what the server received, that result came from the server itself.
-- **Fails are saved for real problems.** A function that does a different job fails. Two reasonable ways to do the same job gets a warning at most. [The standard](standard.md) explains where that line is.
+TT checks that a function works, not only that it exists. The tests run on real game scripts, remotes and Actors, so if a hook is supposed to change what the server receives, it has to actually reach the server.
+
+A function that doesn't do its job fails. If it works but does something a bit differently, it gets a warning at most, and [the standard](standard.md) explains where that line is.
 
 ## Where to start
 
-- Want to test an executor? Go to [Running the test](running.md).
-- Staring at a result page? Go to [Reading results](results.md).
-- Debugging one function? Pick its library from the sidebar, or use [Settings](settings.md) to test only that function.
-- Want to know how TT decides what's right? Go to [The standard](standard.md).
+- [Running the test](running.md) to test an executor.
+- [Reading results](results.md) for what a result page means.
+- [Settings](settings.md) to test one function at a time.
+- [The standard](standard.md) for how TT decides what's right.
 
 ## Libraries
 

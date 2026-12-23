@@ -8,9 +8,9 @@ summary: Makes a second reference to an instance.
 cloneref(instance: Instance) -> Instance
 ```
 
-Returns a new reference to the same instance. The reference isn't equal to the original, but anything you do through it affects the real instance.
+Returns a new reference to the same instance. `==` says the two are different, but anything you do through one happens to the real instance.
 
-Scripts sometimes use this to keep a service reference that weak tables and comparisons don't recognize. To check whether two references point at the same instance, use [compareinstances](compareinstances.md).
+It's mostly used on services, so comparisons and weak tables don't recognize the reference you have. To check whether two references are the same instance, use [compareinstances](compareinstances.md).
 
 ## Parameters
 
@@ -34,7 +34,7 @@ print(Part.Name) -- Renamed
 - Pass reads, writes and method calls through to the real instance.
 - Reflect changes made to the real instance, including it being destroyed.
 - Fire events on the clone when the real instance changes.
-- Work as an argument to methods, like `IsDescendantOf`.
+- Work as an argument to methods, like `IsDescendantOf`, and as a value for properties, like `Parent`.
 - Stay separate from the original in weak tables.
 
 ## Should

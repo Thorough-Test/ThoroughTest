@@ -8,7 +8,7 @@ summary: Lists instances parented to nil.
 getnilinstances() -> { Instance }
 ```
 
-Returns instances that exist but aren't in the game. Scripts often hide things this way by setting `Parent` to `nil`.
+Returns instances that exist but don't have a parent. Scripts hide things this way (by setting `Parent` to `nil`), so it's a good place to look for something you can't find in the game.
 
 ## Example
 

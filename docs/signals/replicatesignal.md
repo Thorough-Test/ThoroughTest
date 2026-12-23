@@ -8,7 +8,7 @@ summary: Fires a replicating signal on the server.
 replicatesignal(signal: RBXScriptSignal, ...any) -> ()
 ```
 
-Sends a signal to the server as if the client's engine had sent it. Only signals that replicate work, and the arguments have to match what the signal takes, so check with [getsignalarguments](getsignalarguments.md).
+Sends a signal to the server as if Roblox's own client code had sent it. It only works on signals that replicate (check with [cansignalreplicate](cansignalreplicate.md)), and the arguments have to match what the signal takes, which you can look up with [getsignalarguments](getsignalarguments.md).
 
 ## Parameters
 
@@ -30,6 +30,6 @@ replicatesignal(Detector.MouseActionReplicated, game.Players.LocalPlayer, 0)
 
 ## Should
 
-- Error on a signal that can't replicate, instead of doing nothing.
+- Error on a signal that can't replicate.
 - Error when given something that isn't a signal.
 - Error on missing arguments or the wrong types.

@@ -8,7 +8,7 @@ summary: Reads a property from a drawing.
 getrenderproperty(drawing: Drawing, property: string) -> any
 ```
 
-Does the same thing as `drawing[property]`. It's useful when you have the property name in a variable or want to read one safely with `pcall`.
+Same as `drawing[property]`, but as a function, so you can pass it straight to `pcall`.
 
 ## Parameters
 
