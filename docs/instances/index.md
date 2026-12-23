@@ -4,6 +4,6 @@ summary: Work with instances in ways normal scripts can't.
 
 # Instances
 
-When a script has an instance, what it really has is a reference to it (a userdata), and Roblox keeps one reference per instance in a cache. That's why `workspace.Part == workspace.Part` is `true`, and it's what [cloneref](cloneref.md) and the `cache` functions get around.
+When a script has an instance, what it really has is a reference to it (a userdata). You normally get the same reference every time, but [cloneref](cloneref.md) can make a new one, and the `cache` functions let you change which one you get.
 
-The rest of this library finds instances you couldn't reach otherwise (like ones parented to `nil`), hides your UI, and fires the things players normally trigger by hand: clicks, prompts and touches.
+You can also find instances that are parented to `nil`, hide your UI from game scripts, and fire clicks, prompts and touches without your character having to be there.

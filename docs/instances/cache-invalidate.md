@@ -8,7 +8,7 @@ summary: Removes an instance's reference from the cache.
 cache.invalidate(instance: Instance) -> ()
 ```
 
-Removes an instance's reference from the cache. The next time you look the instance up you get a new reference, so `==` says it's different from your old one, even though they're the same instance.
+Removes an instance's reference from the cache. The next time you look the instance up you get a new reference, so comparing it to your old one with `==` returns `false`, even though they're the same instance.
 
 ## Parameters
 

@@ -8,9 +8,9 @@ summary: Makes a second reference to an instance.
 cloneref(instance: Instance) -> Instance
 ```
 
-Returns a new reference to the same instance. `==` says the two are different, but anything you do through one happens to the real instance.
+Returns a new reference to the same instance. Comparing the two with `==` returns `false`, but anything you do through the new one still happens to the real instance.
 
-It's mostly used on services, so comparisons and weak tables don't recognize the reference you have. To check whether two references are the same instance, use [compareinstances](compareinstances.md).
+It's mostly used on services, so a game script can't tell that you're using one (by checking a weak table, for example). To check whether two references are the same instance, use [compareinstances](compareinstances.md).
 
 ## Parameters
 

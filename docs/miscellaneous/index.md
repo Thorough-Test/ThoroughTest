@@ -4,4 +4,4 @@ summary: Executor identity, HTTP requests, FPS caps and calling functions with a
 
 # Miscellaneous
 
-The functions here don't fit in a library of their own, but they're some of the ones scripts use the most.
+These are the functions that don't really fit anywhere else, like [request](request.md) and [identifyexecutor](identifyexecutor.md).

@@ -22,7 +22,7 @@ end
 
 ### What a game script sees
 
-All of it. A global you write here can be read by any game script right away, so only put something in it if you want the game to have it. That's also why executor functions can't be in this table.
+A global you write here can be read by any game script right away, so only put something in it if you want the game to have it. That's also why executor functions can't be in this table.
 
 ## Must
 

@@ -4,6 +4,6 @@ summary: Encode, compress, hash and encrypt data.
 
 # Encoding
 
-Everything here works on Luau strings, which can hold any bytes, so binary data is fine too (null bytes included).
+These functions encode, compress, hash and encrypt strings, and binary data works too.
 
-The output has to follow the real formats, so what you compress in one executor can be read in another, or by a tool outside Roblox.
+The output has to follow the real formats, so something you compress in one executor can be read in another one (or by any normal tool outside of Roblox).

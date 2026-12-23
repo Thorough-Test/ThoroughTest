@@ -4,6 +4,6 @@ summary: Bypass metatable locks and change read-only tables.
 
 # Metatable
 
-Everything you do with an instance goes through its metatable: reading a property runs `__index`, and calling a method runs `__namecall`. Roblox locks it so normal scripts can't read or change it, and these functions get around that.
+Instances have a locked metatable, so `getmetatable` won't return the real one, and you normally can't change a frozen table either. These functions let you do both.
 
-If you want to hook a metamethod, use [hookmetamethod](../closures/hookmetamethod.md) instead of writing to the metatable yourself (it's safer).
+If you want to hook a metamethod, use [hookmetamethod](../closures/hookmetamethod.md) instead of writing to the metatable yourself (it's generally just safer).

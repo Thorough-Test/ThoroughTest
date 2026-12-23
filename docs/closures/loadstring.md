@@ -32,7 +32,7 @@ print(Problem) -- MyChunk:1: Expected identifier when parsing expression, got <e
 
 ### What a game script sees
 
-Roblox doesn't let game scripts compile code on the client, so `loadstring` errors for them, and it has to stay that way. If it starts working, a game script can find out just by calling it.
+Roblox doesn't let game scripts compile code on the client, so `loadstring` errors for them, and it has to stay that way.
 
 ## Must
 

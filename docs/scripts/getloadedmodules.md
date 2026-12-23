@@ -8,7 +8,7 @@ summary: Lists the ModuleScripts that have been required.
 getloadedmodules() -> { ModuleScript }
 ```
 
-Returns every ModuleScript that's been required. If nothing has required a module yet, it isn't in the list.
+Returns every ModuleScript that's been required so far.
 
 ## Example
 

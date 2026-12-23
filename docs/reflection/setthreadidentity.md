@@ -8,7 +8,7 @@ summary: Changes what the current thread is allowed to do.
 setthreadidentity(identity: number) -> ()
 ```
 
-Sets the current thread's identity, which changes what the thread can do. At identity 2 you can't reach `CoreGui`, and at 8 you can.
+Sets the current thread's identity, which changes what the thread can do. For example, you can't use `CoreGui` at identity 2, but you can at 8.
 
 Each thread has its own identity, and threads you start inherit it.
 

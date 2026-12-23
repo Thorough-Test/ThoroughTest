@@ -10,8 +10,6 @@ setscriptable(object: Object, property: string, state: boolean) -> boolean
 
 Turns scripting on or off for a property, so you can read it with `Part.Property` instead of [gethiddenproperty](gethiddenproperty.md). It returns the state the property had before.
 
-> **Note:** Only your scripts should be able to read the property. Game scripts still have to get an error.
-
 ## Parameters
 
 - `object`: The instance, or another Object like an `EditableImage`.

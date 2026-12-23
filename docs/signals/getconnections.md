@@ -10,7 +10,7 @@ getconnections(signal: RBXScriptSignal) -> { Connection }
 
 Returns an object for each connection on a signal, so you can read it, fire it or turn it off.
 
-> **Note:** `Disable` isn't `Disconnect`. The real connection stays connected, so a game script reading `Connected` still gets `true`.
+> **Note:** `Disable` only stops the connection from running. It's still connected, so a game script reading `Connected` still gets `true`.
 
 | Field | What it holds |
 | --- | --- |

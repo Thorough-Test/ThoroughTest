@@ -8,13 +8,13 @@ ThoroughTest (TT) tests the functions in a Roblox executor and shows you which o
 
 ## Who this is for
 
-**Script developers** can use these pages as a reference. The rules on a function's page are what you can count on in an executor that passes it, so you don't have to write a workaround for each one.
+**Script developers** can use these pages as a reference. If an executor passes a function, the rules on that function's page are what you can expect from it.
 
 **Executor developers** can use them as a spec. If TT fails your function, the message says what went wrong and the page has everything the function should do.
 
-## What makes TT different
+## What TT checks
 
-TT checks that a function works, not only that it exists. The tests run on real game scripts, remotes and Actors, so if a hook is supposed to change what the server receives, it has to actually reach the server.
+TT checks that a function actually works, so having one with the right name isn't enough. The tests use real game scripts, remotes and Actors. If a hook is supposed to change what the server receives, for example, the change has to reach the server.
 
 A function that doesn't do its job fails. If it works but does something a bit differently, it gets a warning at most, and [the standard](standard.md) explains where that line is.
 

@@ -11,7 +11,7 @@ get_comm_channel(id: any) -> BindableEvent
 
 Lets two Luau states send messages to each other, like your script and code you ran inside an Actor. It returns an id and a channel, and any state can get the same channel by passing that id to `get_comm_channel`.
 
-So pass the id to your Actor code, connect to `Channel.Event` on one side and call `Fire` on the other.
+To use it, pass the id to your Actor code, then connect to `Channel.Event` on one side and call `Fire` on the other.
 
 ## Example
 
@@ -30,7 +30,7 @@ run_on_actor(getactors()[1], [[
 
 ### What a game script sees
 
-Nothing. A BindableEvent parented into the game fires `DescendantAdded`, so creating or using a channel can't add one (or anything else a game script could find).
+Creating or using a channel can't add anything to the game that a script could find. A BindableEvent parented into the game fires `DescendantAdded`, for example.
 
 ## Must
 

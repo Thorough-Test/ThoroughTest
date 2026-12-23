@@ -56,7 +56,7 @@ print("ready")
 
 ### What a game script sees
 
-Nothing, since drawings aren't Instances. Building them out of Frames in hidden UI doesn't count, because `game.DescendantAdded` still fires for every Frame and a game script listening to it finds them.
+Drawings aren't Instances, so a game script can't find them. Making them out of Frames in hidden UI doesn't count, because `game.DescendantAdded` still fires for every Frame.
 
 ## Must
 

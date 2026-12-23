@@ -81,12 +81,14 @@ What a game script could check, and what it has to find.
 Write for someone who writes scripts but hasn't used this function.
 
 - Start with what it does, then why you'd want it. If Roblox has its own version, saying where that one falls short is a good way in.
+- Don't start with a definition or an explanation of how Roblox works inside. If a term needs explaining, do it in a few words where it's used.
+- Cut anything the reader would already guess from the sentence before it.
 - Write it how you'd say it. A row of tiny sentences reads like a list, so join the ones that belong together with "and," "but," "so" or "since."
-- Use parentheses for examples and side notes (like this one). The grammar doesn't have to be perfect, it has to sound right.
+- Use parentheses for examples and side notes (like this one). The grammar doesn't have to be perfect, and small words like "generally" or "just" are fine if the sentence sounds better with them (not in rules though).
 - Use contractions and American spelling: "doesn't" and "behavior," not "does not" and "behaviour."
 - Write "returns a table," not "a table is returned to the caller."
 - Cut filler like "simply" and "please note that," and don't sell it with words like "powerful" or "seamless."
-- Skip setup lines like "the tricky part is" and clever closing lines. Say the thing, then stop.
+- Skip setup lines like "the tricky part is" and clever closing lines.
 - Leave out numbers that go out of date, like how many executors pass something.
 - Write each page for its own function. A sentence that fits every page in a library probably belongs on none of them.
 
@@ -123,10 +125,10 @@ Open an issue and answer these four things:
 3. **Can a game notice it?** If a game script could tell the executor is there, say how.
 4. **Can executors do it?** If it's only possible on one, it probably doesn't belong.
 
-The project owner makes the final call on the standard, since one voice keeps the rules consistent. Back it up with a real example. "Another test does it" isn't a reason on its own.
+The project owner makes the final call on the standard, so back it up with a real example. "Another test does it" isn't a reason on its own.
 
 The test code and anti-tamper checks stay private. Describing the rule is enough. If it's accepted, the test is written and the page is updated together.
 
 ## Credit
 
-There's no contributors page. The GitHub history shows who changed what.
+There's no contributors page, but the GitHub history shows who changed what.

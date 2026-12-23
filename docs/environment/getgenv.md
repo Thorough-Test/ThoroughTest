@@ -20,7 +20,7 @@ loadstring("print(Coins)")() -- 1038
 
 ### What a game script sees
 
-Nothing. Game scripts get their globals from [getrenv](getrenv.md), so anything you store here is `nil` for them, and so are executor functions like `hookfunction`.
+Game scripts get their globals from [getrenv](getrenv.md), so anything you store here is `nil` for them, and so are executor functions like `hookfunction`.
 
 ## Must
 

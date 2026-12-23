@@ -10,7 +10,7 @@ decompile(script: LuaSourceContainer) -> string
 
 Turns a script's bytecode back into source code. It won't look exactly like the original, since comments and local names aren't in the bytecode, but it should do the same thing.
 
-The output has to run and behave like the original. Code that only looks right isn't enough.
+The output has to run and behave like the original.
 
 ## Parameters
 

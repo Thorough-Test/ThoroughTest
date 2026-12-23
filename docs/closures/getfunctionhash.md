@@ -10,7 +10,7 @@ getfunctionhash(target: function) -> string
 
 Returns a SHA384 hash of a Luau function's code, as 96 hex characters. Two functions with the same code have the same hash, even if they're different closures, so you can save one and find the same game function again later (after rejoining, for example).
 
-The hash covers the function's instructions and constants. C functions don't have either, so there's nothing to hash.
+The hash covers the function's instructions and constants. It doesn't work on C functions, since they don't have either.
 
 ## Parameters
 

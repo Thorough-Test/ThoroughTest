@@ -4,6 +4,6 @@ summary: Hook, clone and identify functions.
 
 # Closures
 
-A closure is a function plus the outside variables it uses. There are two kinds: **Luau closures** (anything written in Luau) and **C closures** (written in C++, like `print` or `game.IsA`).
+These functions let you hook other functions (so they run your code whenever something calls them), copy them, and check things like whether one is a C function or came from the game.
 
-Game scripts and anti-cheats can tell the two apart, so a function still has to look like the same kind after you hook it.
+Games and anti-cheats can look for hooks on their own functions, so a hooked one has to look the same as it did before.

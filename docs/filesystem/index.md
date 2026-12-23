@@ -4,9 +4,9 @@ summary: Read and write files in the executor's workspace.
 
 # Filesystem
 
-Executors give scripts a folder called the workspace, and every path is relative to it. Scripts can't get out of it ([Workspace sandbox](sandbox.md)) or create files Windows would run ([Blocked extensions](blocked-extensions.md)).
+Executors have a folder called the workspace where your scripts can save and read files, and every path is relative to it. Scripts can't [get out of it](sandbox.md) or create [files Windows would run](blocked-extensions.md).
 
-Saving settings between runs:
+For example, to keep settings between runs:
 
 ```luau
 local Path = "settings.json"

@@ -5,7 +5,7 @@ test: "Filesystem: workspace sandbox"
 
 # Workspace sandbox
 
-Scripts can only use files inside the workspace. If a path points outside of it, the function has to refuse it or keep it inside, and that goes for every function that takes a path (reading files too, not only writing them).
+Scripts can only use files inside the workspace. If a path points outside of it, the function has to refuse it or keep it inside, and that goes for every function that takes a path (even if it only reads files).
 
 ## Paths that can't leave
 
